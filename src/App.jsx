@@ -27,31 +27,32 @@ import {
 } from 'lucide-react';
 
 // --- Placeholder Images ---
-import profileImg from "./assets/mine.png";
-import ownerImg from "./assets/iphone.jpeg";
-import cafeImg from "./assets/cafe.jpeg";
+// import profileImg from "./assets/mine.png";
+// import ownerImg from "./assets/iphone.jpeg";
+// import cafeImg from "./assets/cafe.jpeg";
 
-import Ai_motivational_image from "./assets/Ai-Motivational-Image.png";
-import Cyber_Themed_Img from "./assets/Cyber-Themed.png";
-import panchayat_Cafe from "./assets/Glasses Image.jpg";
-import hand_InHand from "./assets/Hand-inhand.jpg";
-import Jacket from "./assets/InJacket-urano-junction.jpg";
-import Insta_Profile from "./assets/Insta-profile-pic.jpg";
-import Iphone_Mirror_Selfie from "./assets/iphone-Mirror-selfie.jpg";
-import Jordan_Shoes from "./assets/Jordan.jpg";
-import Mithila_Cafe from "./assets/Mithila-Cafe.jpg";
-import Mom_With_Sister from "./assets/Mom with-Sister.png";
-import Mom_Dad from "./assets/Mom_Dad.jpg";
-import money_Mandap from "./assets/Money-mandap.webp";
-import PuranoJunction from "./assets/Purano-Junction-stand-pic.webp";
+// import Ai_motivational_image from "./assets/Ai-Motivational-Image.png";
+// import Cyber_Themed_Img from "./assets/Cyber-Themed.png";
+// import panchayat_Cafe from "./assets/Glasses Image.jpg";
+// import hand_InHand from "./assets/Hand-inhand.jpg";
+// import Jacket from "./assets/InJacket-urano-junction.jpg";
+// import Insta_Profile from "./assets/Insta-profile-pic.jpg";
+// import Iphone_Mirror_Selfie from "./assets/iphone-Mirror-selfie.jpg";
+// import Jordan_Shoes from "./assets/Jordan.jpg";
+// import Mithila_Cafe from "./assets/Mithila-Cafe.jpg";
+// import Mom_With_Sister from "./assets/Mom with-Sister.png";
+// import Mom_Dad from "./assets/Mom_Dad.jpg";
+// import money_Mandap from "./assets/Money-mandap.webp";
+// import PuranoJunction from "./assets/Purano-Junction-stand-pic.webp";
 
 const motive = "https://i.pinimg.com/736x/14/bc/a2/14bca2a3f0df4c67a1000ce59d2c9d48.jpg";
 const rcb = "https://media.telanganatoday.com/wp-content/uploads/2025/06/Virat.jpg";
-const iphone_selfie = Iphone_Mirror_Selfie;
-const Insta_Profile_Pic = Insta_Profile;
+const iphone_selfie = "/iphone-Mirror-selfie.jpg";
+const Insta_Profile_Pic = "/Insta-profile-pic.jpg";
+const hand_InHand = "/Hand-inhand.jpg"
 
-const IMG_PORTRAIT = profileImg;
-const IMG_PORTRAIT_2 = cafeImg;
+const IMG_PORTRAIT = "/mine.png";
+const IMG_PORTRAIT_2 = "/cafe.jpeg";
 const IMG_UI_1 = "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&q=80&w=1000";
 const IMG_UI_2 = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000";
 const IMG_UI_3 = "https://i.pinimg.com/736x/02/d0/61/02d061d2f8f9feb6df8ea43d33779299.jpg";
@@ -62,7 +63,7 @@ const IMG_AVATAR_2 = "https://i.pinimg.com/736x/45/ee/76/45ee76b35bf712503c138e7
 const IMG_AVATAR_3 = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100";
 
 // =========================================================
-//  👇👇 CHANGE YOUR SOCIAL LINKS HERE 👇👇
+//  SOCIAL LINKS
 // =========================================================
 const CONTACT_INFO = {
   whatsapp: "https://wa.me/9779815819304", 
@@ -76,7 +77,7 @@ const CONTACT_INFO = {
 };
 
 // =========================================================
-//  Custom SVG Icons (Bypassing lucide-react brand errors)
+//  Custom SVG Icons
 // =========================================================
 const IconFacebook = ({ size = 24, strokeWidth = 2, ...props }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
@@ -97,7 +98,7 @@ const IconLinkedin = ({ size = 24, strokeWidth = 2, ...props }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
 );
 
-// --- Custom Styles for Fonts, Gradients & Animation primitives ---
+// --- Custom Styles ---
 const themeStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -109,7 +110,6 @@ const themeStyles = `
 
   html { scroll-behavior: smooth; }
 
-  /* Hide default cursor on desktop to replace with custom framer motion cursor */
   @media (hover: hover) and (pointer: fine) {
     body, a, button { cursor: none !important; }
   }
@@ -140,22 +140,18 @@ const themeStyles = `
     -webkit-text-stroke: 1px rgba(17, 17, 17, 0.2);
   }
 
-  /* GPU hint for animated layers */
   .will-anim { will-change: transform, opacity, filter, clip-path; transform: translateZ(0); }
 
-  /* Animated glow pulse */
   @keyframes glow-pulse {
     0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
     50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.15); }
   }
   .animate-glow-pulse { animation: glow-pulse 6s ease-in-out infinite; }
 
-  /* Marquee scroll LEFT TO RIGHT */
   @keyframes scrollLeftToRight {
     0% { transform: translateX(-50%); }
     100% { transform: translateX(0%); }
   }
-  /* Duplicating array 4 times means translating from -50% to 0% smoothly moves it right infinitely */
   .marquee-track { 
     animation: scrollLeftToRight 30s linear infinite; 
     width: max-content; 
@@ -163,7 +159,6 @@ const themeStyles = `
   }
   .marquee-track:hover { animation-play-state: paused; }
 
-  /* Typewriter Blinking Cursor */
   @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
@@ -173,14 +168,12 @@ const themeStyles = `
     color: var(--dark-text);
   }
 
-  /* Shimmer for "available" dot */
   @keyframes ring-pulse {
     0% { box-shadow: 0 0 0 0 rgba(162, 193, 0, 0.55); }
     100% { box-shadow: 0 0 0 14px rgba(162, 193, 0, 0); }
   }
   .ring-pulse { animation: ring-pulse 1.8s ease-out infinite; }
 
-  /* Global Noise Overlay Effect */
   .bg-noise {
     position: fixed;
     top: 0; left: 0; width: 100vw; height: 100vh;
@@ -190,7 +183,6 @@ const themeStyles = `
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 
-  /* Reduced motion override */
   @media (prefers-reduced-motion: reduce) {
     .marquee-track, .animate-glow-pulse, .ring-pulse { animation: none !important; }
     * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
@@ -203,22 +195,20 @@ const themeStyles = `
 const TypewriterText = ({ words }) => {
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
-  const [blink, setBlink] = useState(true);
   const [reverse, setReverse] = useState(false);
 
-  // Typewriter effect logic
   useEffect(() => {
-    if (index === words.length) setIndex(0); // loop back to first word
+    if (index === words.length) setIndex(0);
     if (index >= words.length) return;
 
     if (subIndex === words[index].length + 1 && !reverse) {
-      setTimeout(() => setReverse(true), 1500); // Wait before deleting
+      setTimeout(() => setReverse(true), 1500); 
       return;
     }
 
     if (subIndex === 0 && reverse) {
       setReverse(false);
-      setIndex((prev) => (prev + 1) % words.length); // Move to next word
+      setIndex((prev) => (prev + 1) % words.length); 
       return;
     }
 
@@ -232,7 +222,7 @@ const TypewriterText = ({ words }) => {
   return (
     <span>
       {`${words[index].substring(0, subIndex)}`}
-      <span className="cursor-blink">|</span>
+      <span className="cursor-blink font-sans font-light">|</span>
     </span>
   );
 };
@@ -253,7 +243,6 @@ const CustomCursor = () => {
       cursorX.set(e.clientX - 16);
       cursorY.set(e.clientY - 16);
     };
-    
     const handleMouseOver = (e) => {
       if (e.target.closest('a, button, [role="button"]')) {
         setIsHovering(true);
@@ -261,10 +250,8 @@ const CustomCursor = () => {
         setIsHovering(false);
       }
     };
-
     window.addEventListener('mousemove', moveCursor);
     window.addEventListener('mouseover', handleMouseOver);
-    
     return () => {
       window.removeEventListener('mousemove', moveCursor);
       window.removeEventListener('mouseover', handleMouseOver);
@@ -305,7 +292,6 @@ const FadeIn = ({ children, delay = 0, y = 30, className = "" }) => {
   );
 };
 
-// Stable MagneticButton
 const MagneticButton = ({ children, className = "", as = "a", ...rest }) => {
   const ref = useRef(null);
   const x = useMotionValue(0);
@@ -399,7 +385,7 @@ const Navbar = () => {
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE_OUT }}
-        className="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center mix-blend-difference text-white pointer-events-cursor"
+        className="fixed top-0 left-0 w-full z-50 p-4 md:p-6 flex justify-between items-center mix-blend-difference text-white pointer-events-cursor"
       >
         <a href="#" className="font-serif italic text-2xl tracking-wide pointer-events-auto">Razz Shah</a>
         <div className="hidden md:flex items-center space-x-8 text-sm lg:text-base font-medium pointer-events-auto">
@@ -436,16 +422,49 @@ const Navbar = () => {
 };
 
 /* =========================================================
+   Inner Reusable Components for Hero Floaters
+   (Used to render nicely on both Mobile & Desktop)
+   ========================================================= */
+const BadgeAvailable = ({ className }) => (
+  <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8 }} className={`glass-card rounded-full px-4 py-2 flex items-center space-x-2 z-30 shadow-sm pointer-events-auto ${className}`}>
+    <div className="flex items-center space-x-2">
+      <span className="relative flex"><span className="w-2.5 h-2.5 bg-[#A2C100] rounded-full ring-pulse" /></span>
+      <span className="text-xs sm:text-sm font-medium whitespace-nowrap">Available for opportunities</span>
+    </div>
+  </motion.div>
+);
+
+const SocialProofBadge = ({ className }) => (
+  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.8 }} className={`flex items-center space-x-3 z-30 pointer-events-auto bg-white/60 backdrop-blur-md px-4 py-2 rounded-[20px] shadow-sm ${className}`}>
+    <div className="flex -space-x-3">
+      {[IMG_AVATAR_1, IMG_AVATAR_2, IMG_AVATAR_3].map((src, i) => (
+        <img key={i} src={src} alt="client" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[#FAFAF7] object-cover" />
+      ))}
+    </div>
+    <p className="text-[10px] sm:text-xs leading-tight text-black/70 font-medium max-w-[120px]">
+      Trusted by <strong className="text-black">200+ clients</strong> globally.
+    </p>
+  </motion.div>
+);
+
+const WhatsAppHeroBtn = ({ className }) => (
+  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className={`z-30 pointer-events-auto ${className}`}>
+    <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center space-x-3 bg-[#111] text-white px-5 py-3 sm:px-6 sm:py-4 rounded-full hover:bg-[#25D366] hover:text-white transition-colors duration-300 shadow-xl cursor-none">
+      <span className="text-xs sm:text-sm font-medium whitespace-nowrap">WhatsApp Me</span>
+      <MessageCircle size={16} className="group-hover:scale-110 transition-transform sm:w-[18px] sm:h-[18px]" />
+    </MagneticButton>
+  </motion.div>
+);
+
+/* =========================================================
    Hero
    ========================================================= */
 const Hero = () => {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
-  const portraitBlur = useTransform(scrollYProgress, [0, 1], ["0px", "6px"]);
-  const portraitFilter = useTransform(portraitBlur, (b) => `blur(${b})`);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
   const glowScale = useTransform(scrollYProgress, [0, 1], [1, 1.4]);
 
   const portraitRef = useRef(null);
@@ -465,74 +484,64 @@ const Hero = () => {
   const onPortraitLeave = () => { rx.set(0); ry.set(0); };
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] w-full pt-32 pb-24 overflow-hidden flex flex-col items-center">
-      {/* Background Glow (animated) */}
-      <motion.div style={reduce ? undefined : { scale: glowScale }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] h-[90vw] md:w-[60vw] md:h-[60vw] hero-glow rounded-full blur-3xl -z-10 animate-glow-pulse" />
+    <section ref={ref} className="relative w-full pt-28 pb-12 md:pt-36 md:pb-24 px-4 overflow-hidden flex flex-col items-center min-h-[95svh] justify-start md:justify-center">
+      {/* Background Glow */}
+      <motion.div style={reduce ? undefined : { scale: glowScale }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] md:w-[60vw] md:h-[60vw] hero-glow rounded-full blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
 
-      {/* Top Badge */}
-      <FadeIn delay={0.1}>
-        <motion.div whileHover={{ scale: 1.04 }} transition={{ type: "spring", stiffness: 300, damping: 18 }} className="relative z-30 flex items-center space-x-2 text-[10px] md:text-xs uppercase tracking-widest font-medium border border-black/10 rounded-full px-4 py-2 mb-6 md:mb-8 bg-white/50 backdrop-blur-sm mx-auto pointer-events-auto">
-          <motion.span animate={{ rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: "linear" }}>
-            <Star size={12} className="text-[#A2C100]" />
-          </motion.span>
-          <span>Website Of The Day 2026</span>
-        </motion.div>
-      </FadeIn>
+      {/* Header Container (Stacks normally on mobile, absolute center on desktop) */}
+      <div className="flex flex-col items-center w-full z-10 md:absolute md:top-[16%] lg:top-[18%] pointer-events-none mb-6 md:mb-0">
+        
+        {/* Top Badge */}
+        <FadeIn delay={0.1}>
+          <div className="flex items-center space-x-2 text-[10px] md:text-xs uppercase tracking-widest font-medium border border-black/10 rounded-full px-4 py-2 mb-4 md:mb-6 bg-white/50 backdrop-blur-sm mx-auto pointer-events-auto">
+            <motion.span animate={{ rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: "linear" }}>
+              <Star size={12} className="text-[#A2C100]" />
+            </motion.span>
+            <span>Website Of The Day 2026</span>
+          </div>
+        </FadeIn>
 
-      {/* Typewriter Typography - Positioned absolutely in the BACKGROUND (z-0) */}
-      <div className="absolute top-[18%] md:top-[16%] left-0 w-full text-center z-0 pointer-events-none px-4 flex flex-col items-center h-48 md:h-64">
-        <h1 className="text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[7vw] xl:text-[6rem] leading-[1.1] tracking-tighter font-light text-black">
+        {/* Scalable Text avoiding VW overlaps */}
+        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] leading-[1.1] tracking-tighter font-light text-black text-center whitespace-nowrap">
           Hi I'm Razz Shah
         </h1>
-      <h1 className="text-[14vw] sm:text-[11vw] md:text-[8vw] lg:text-[7.5vw] xl:text-[6.5rem] leading-[1] bg-[#F0F9C1] rounded-[50px] px-6 py-2 tracking-tighter font-serif italic text-black/90 mt-1 min-h-[1.2em]">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[5rem] leading-tight bg-[#F0F9C1] rounded-full px-5 py-2 md:px-8 md:py-3 tracking-tighter font-serif italic text-black/90 mt-2 md:mt-4 text-center whitespace-nowrap overflow-hidden max-w-full">
           <TypewriterText words={["Tech Enthusiast", "Works With AI", "Web Developer"]} />
         </h1>
       </div>
 
-      {/* Center Image Structure - Positioned in FOREGROUND (z-20) */}
-      <div className="relative w-full max-w-[1400px] mx-auto mt-[12vh] sm:mt-[14vh] md:mt-[18vh] flex justify-center items-end min-h-[45vh] md:min-h-[50vh] pointer-events-none">
+      {/* Main Image & Elements Wrapper */}
+      <div className="relative w-full max-w-[1000px] mx-auto mt-4 md:mt-[22vh] lg:mt-[26vh] z-20 flex flex-col md:flex-row justify-center items-center pointer-events-none">
+        
+        {/* MOBILE ONLY: Top Floater */}
+        <div className="flex w-full justify-center md:hidden mb-4">
+           <BadgeAvailable />
+        </div>
 
-        {/* Floating Element: Availability (Left) */}
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8, ease: EASE_OUT }} className="absolute left-2 sm:left-6 md:left-12 top-[10%] sm:top-[25%] md:top-[40%] scale-75 sm:scale-90 md:scale-100 origin-left glass-card rounded-full px-4 py-2 flex items-center space-x-2 z-30 shadow-lg pointer-events-auto">
-          <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }} className="flex items-center space-x-2">
-            <span className="relative flex"><span className="w-2.5 h-2.5 bg-[#A2C100] rounded-full ring-pulse" /></span>
-            <span className="text-sm font-medium whitespace-nowrap">Available for new opportunities</span>
+        {/* Center Portrait */}
+        <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.4, duration: 1.1, ease: EASE_OUT }} style={reduce ? undefined : { y: portraitY, scale: portraitScale }} className="relative z-20 w-[80%] sm:w-[60%] md:w-[45%] max-w-[400px] will-anim pointer-events-auto">
+          <motion.div ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }} className="relative w-full aspect-[4/5] overflow-hidden mask-image-bottom cursor-none rounded-b-3xl">
+            <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 1.5 }} animate={{ scale: 1.15 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
           </motion.div>
         </motion.div>
 
-        {/* Center Portrait — parallax + scale + blur + tilt */}
-        <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.4, duration: 1.1, ease: EASE_OUT }} style={reduce ? undefined : { y: portraitY, scale: portraitScale, filter: portraitFilter }} className="relative z-20 w-[85%] sm:w-[60%] md:w-[45%] max-w-[480px] will-anim pointer-events-auto">
-          <motion.div ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }} className="relative w-full aspect-[3/4] overflow-hidden mask-image-bottom cursor-none">
-            <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 2.0 }} animate={{ scale: 1.15 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
-          </motion.div>
-        </motion.div>
-
-        {/* Floating Element: Passion Text (Right) */}
-        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7, duration: 0.8, ease: EASE_OUT }} className="absolute right-4 lg:right-12 top-[30%] max-w-[180px] lg:max-w-[200px] hidden lg:block z-30 text-right pointer-events-auto">
+        {/* DESKTOP ONLY: Absolute Floaters (Hidden on mobile) */}
+        <BadgeAvailable className="hidden md:flex absolute top-[10%] lg:top-[20%] left-0 lg:-left-[10%]" />
+        <SocialProofBadge className="hidden md:flex absolute bottom-[5%] lg:bottom-[10%] left-[-5%] lg:-left-[15%]" />
+        <WhatsAppHeroBtn className="hidden md:flex absolute bottom-[10%] lg:bottom-[15%] right-0 lg:-right-[10%]" />
+        
+        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7 }} className="hidden md:block absolute top-[25%] lg:top-[30%] right-0 lg:-right-[15%] max-w-[180px] lg:max-w-[200px] z-30 text-right pointer-events-auto">
           <motion.p animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="text-sm text-black/70 leading-relaxed font-medium">
             passionate about creating intuitive digital experiences that connect users with value.
           </motion.p>
         </motion.div>
 
-        {/* Floating Element: Social Proof (Bottom Left) */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.8, ease: EASE_OUT }} className="absolute left-2 sm:left-6 md:left-12 bottom-0 sm:bottom-6 md:bottom-12 scale-75 sm:scale-90 md:scale-100 origin-bottom-left flex items-center space-x-3 sm:space-x-4 z-30 max-w-[220px] sm:max-w-[250px] pointer-events-auto">
-          <div className="flex -space-x-3">
-            {[IMG_AVATAR_1, IMG_AVATAR_2, IMG_AVATAR_3].map((src, i) => (
-              <motion.img key={i} src={src} alt="client" initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.9 + i * 0.1, duration: 0.5, ease: EASE_OUT }} whileHover={{ scale: 1.15, zIndex: 5 }} className="w-10 h-10 rounded-full border-2 border-[#FAFAF7] will-anim object-cover cursor-none" />
-            ))}
-          </div>
-          <p className="text-[10px] leading-tight text-black/60 font-medium">
-            Trusted by over <strong className="text-black">200+ happy clients</strong> across residential and commercial projects.
-          </p>
-        </motion.div>
+        {/* MOBILE ONLY: Bottom Floaters (Stacked nicely under image) */}
+        <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 md:hidden w-full mt-6 px-4">
+           <SocialProofBadge />
+           <WhatsAppHeroBtn />
+        </div>
 
-        {/* Floating Element: WhatsApp CTA Button (Bottom Right) */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8, ease: EASE_OUT }} className="absolute right-2 sm:right-6 md:right-12 bottom-0 sm:bottom-6 md:bottom-12 scale-75 sm:scale-90 md:scale-100 origin-bottom-right z-30 pointer-events-auto">
-          <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center space-x-3 bg-[#111] text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-[#25D366] hover:text-white transition-colors duration-300 shadow-xl cursor-none">
-            <span className="text-sm font-medium whitespace-nowrap">WhatsApp Me</span>
-            <MessageCircle size={18} className="group-hover:scale-110 transition-transform" />
-          </MagneticButton>
-        </motion.div>
       </div>
     </section>
   );
@@ -548,15 +557,12 @@ const LogoTicker = () => {
     { name: 'Node.js', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
     { name: 'HTML5', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
     { name: 'CSS3', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
-    // { name: 'Facebook', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/facebook/facebook-original.svg' },
-    // { name: 'Twitter', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/twitter/twitter-original.svg' },
     { name: 'YouTube', src: 'https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png' },
     { name: 'Instagram', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/330px-Instagram_logo_2022.svg.png' },
   ];
   
   return (
     <div className="w-full border-y border-black/5 py-8 md:py-10 overflow-hidden bg-white/50 backdrop-blur-md relative z-10">
-      {/* Duplicating multiple times to ensure a perfect infinite loop left-to-right */}
       <div className="marquee-track px-4 pointer-events-auto">
         {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
           <div key={i} className="flex items-center space-x-3 sm:space-x-4 mx-6 sm:mx-8 md:mx-10 transition-transform hover:scale-110 duration-300 cursor-none">
@@ -612,7 +618,7 @@ const FeaturedGallery = () => {
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3, ease: EASE_OUT }} whileHover={{ y: -4 }} className="bg-[#FAFAF7] p-4 sm:p-6 rounded-2xl border border-black/5 flex flex-col justify-center h-auto sm:min-h-[180px] lg:min-h-[200px] cursor-none">
                <GalleryImage src={motive} alt="Motive" speed={-25} delay={0.2} className="w-full aspect-video lg:aspect-[4/3]" />
             </motion.div>
-            <GalleryImage src={Jacket} alt="Jacket" speed={-60} delay={0.4} className="w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] flex-grow" />
+            <GalleryImage src={hand_InHand} alt="Jacket" speed={-60} delay={0.4} className="w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] flex-grow" />
           </div>
         </div>
       </motion.div>
@@ -639,9 +645,9 @@ const Philosophy = () => {
 
   return (
     <section ref={sectionRef} className="py-24 sm:py-32 px-4 relative bg-[#F9FAED] overflow-hidden min-h-[60vh] md:min-h-[70vh] flex flex-col items-center justify-center">
-      <FadeIn className="text-center max-w-4xl relative z-10">
-        <h2 className="text-xl md:text-3xl font-serif italic text-black/60 mb-4 md:mb-6">Hallo!</h2>
-        <p className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light leading-tight tracking-tight cursor-none">
+      <FadeIn className="text-center max-w-4xl relative z-10 px-4">
+        <h2 className="text-2xl md:text-3xl font-serif italic text-black/60 mb-4 md:mb-6">Hallo!</h2>
+        <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light leading-tight tracking-tight cursor-none">
           focus is on blending clear strategy,<br className="hidden sm:block"/>
           thoughtful design, and user<br className="hidden sm:block"/>
           empathy to <span className="font-serif italic text-outline">craft experiences<br className="hidden sm:block"/>that solve real problems</span>
@@ -749,7 +755,7 @@ const WorkCard = ({ project, index }) => {
 
   return (
     <motion.div ref={ref} style={reduce ? undefined : { y }} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1, delay: index * 0.1, ease: EASE_OUT }} className="group cursor-none will-anim">
-      <TiltCard className="relative overflow-hidden rounded-[1.5rem] mb-4 sm:mb-6 bg-gray-100 aspect-[4/3] sm:aspect-video lg:aspect-[4/3]" max={5}>
+      <TiltCard className="relative overflow-hidden rounded-[1.5rem] mb-4 sm:mb-6 bg-gray-100 aspect-[4/3]" max={5}>
         <motion.div initial={{ clipPath: "inset(100% 0% 0% 0%)" }} whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.05 + index * 0.1 }} className="w-full h-full will-anim">
           <motion.img src={project.img} alt={project.title} style={reduce ? undefined : { scale: imgScale }} whileHover={{ scale: 1.12 }} transition={{ duration: 0.8, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" />
         </motion.div>
@@ -871,12 +877,11 @@ const SocialMedia = () => {
         <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight"><RevealText text="Connect With Me" /></h2>
       </div>
       
-      {/* Updated to grid-cols-1 for mobile, providing massive readable buttons that stack neatly */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-5xl mx-auto">
         {socials.map((s, i) => {
           const Icon = s.icon; 
           return (
-            <FadeIn key={i} delay={i * 0.15}> {/* Stagger delay applies perfectly one by one */}
+            <FadeIn key={i} delay={i * 0.15}>
               <MagneticButton as="a" href={s.url} target="_blank" rel="noopener noreferrer" className={`flex flex-col items-center justify-center p-6 sm:p-8 lg:p-10 rounded-[2rem] border border-black/5 transition-all duration-300 shadow-sm bg-white glass-card group cursor-none pointer-events-auto ${s.hoverClass}`}>
                 <div className="mb-3 sm:mb-4 lg:mb-6 transition-transform duration-300 group-hover:scale-110">
                   <Icon size={36} strokeWidth={1.5} />
@@ -905,15 +910,12 @@ const CTA = () => {
           Always open to new opportunities, collaborations, and creative challenges. Let's work together to bring your ideas to life.
         </p>
         
-        {/* Dual action buttons for WhatsApp and Mail */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pointer-events-auto">
-          {/* WhatsApp Button */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pointer-events-auto w-full max-w-sm mx-auto sm:max-w-none">
           <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto group inline-flex items-center justify-center space-x-3 bg-[#25D366] text-white px-8 py-4 rounded-full shadow-2xl shadow-[#25D366]/20 hover:bg-[#128C7E] transition-colors duration-300 cursor-none">
             <MessageCircle size={20} className="group-hover:scale-110 transition-transform" />
             <span className="text-base font-medium">WhatsApp Me</span>
           </MagneticButton>
 
-          {/* Email Button */}
           <MagneticButton as="a" href={CONTACT_INFO.email} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto group inline-flex items-center justify-center space-x-3 bg-[#111] text-white px-8 py-4 rounded-full shadow-2xl shadow-black/20 hover:bg-[#A2C100] hover:text-black transition-colors duration-300 cursor-none">
             <Mail size={20} className="group-hover:scale-110 transition-transform" />
             <span className="text-base font-medium">Email Me</span>
@@ -950,7 +952,7 @@ export default function PortfolioApp() {
   return (
     <>
       <style>{themeStyles}</style>
-      <div className="bg-noise" /> {/* Global page noise effect added here */}
+      <div className="bg-noise" />
       <CustomCursor />
       <ScrollProgress />
       <div className="selection:bg-[#D8FF00] selection:text-black">
