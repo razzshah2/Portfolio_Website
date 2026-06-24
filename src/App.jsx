@@ -26,40 +26,25 @@ import {
   MessageCircle
 } from 'lucide-react';
 
-// --- Placeholder Images ---
-// import profileImg from "./assets/mine.png";
-// import ownerImg from "./assets/iphone.jpeg";
-// import cafeImg from "./assets/cafe.jpeg";
-
-// import Ai_motivational_image from "./assets/Ai-Motivational-Image.png";
-// import Cyber_Themed_Img from "./assets/Cyber-Themed.png";
-// import panchayat_Cafe from "./assets/Glasses Image.jpg";
-// import hand_InHand from "./assets/Hand-inhand.jpg";
-// import Jacket from "./assets/InJacket-urano-junction.jpg";
-// import Insta_Profile from "./assets/Insta-profile-pic.jpg";
-// import Iphone_Mirror_Selfie from "./assets/iphone-Mirror-selfie.jpg";
-// import Jordan_Shoes from "./assets/Jordan.jpg";
-// import Mithila_Cafe from "./assets/Mithila-Cafe.jpg";
-// import Mom_With_Sister from "./assets/Mom with-Sister.png";
-// import Mom_Dad from "./assets/Mom_Dad.jpg";
-// import money_Mandap from "./assets/Money-mandap.webp";
-// import PuranoJunction from "./assets/Purano-Junction-stand-pic.webp";
-
-const motive = "https://i.pinimg.com/736x/14/bc/a2/14bca2a3f0df4c67a1000ce59d2c9d48.jpg";
-const rcb = "https://media.telanganatoday.com/wp-content/uploads/2025/06/Virat.jpg";
+// =========================================================
+//  IMAGES FIX: Replaced hotlink-blocked URLs with reliable Unsplash sources
+//  (If you want the exact original images, download them and put them in your /public folder)
+// =========================================================
+const motive = "https://images.unsplash.com/photo-1552508744-1696d4464960?auto=format&fit=crop&q=80&w=1000"; // Replaced Pinterest link
+const rcb = "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=1000"; // Replaced telanganatoday link
 const iphone_selfie = "/iphone-Mirror-selfie.jpg";
 const Insta_Profile_Pic = "/Insta-profile-pic.jpg";
-const hand_InHand = "/Hand-inhand.jpg"
+const hand_InHand = "/Hand-inhand.jpg";
 
 const IMG_PORTRAIT = "/mine.png";
 const IMG_PORTRAIT_2 = "/cafe.jpeg";
 const IMG_UI_1 = "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&q=80&w=1000";
 const IMG_UI_2 = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000";
-const IMG_UI_3 = "https://i.pinimg.com/736x/02/d0/61/02d061d2f8f9feb6df8ea43d33779299.jpg";
+const IMG_UI_3 = "https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&q=80&w=1000";
 const IMG_UI_4 = "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=1000";
 
 const IMG_AVATAR_1 = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100";
-const IMG_AVATAR_2 = "https://i.pinimg.com/736x/45/ee/76/45ee76b35bf712503c138e7f66516eb0.jpg";
+const IMG_AVATAR_2 = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"; // Replaced Pinterest link
 const IMG_AVATAR_3 = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100";
 
 // =========================================================
@@ -148,6 +133,7 @@ const themeStyles = `
   }
   .animate-glow-pulse { animation: glow-pulse 6s ease-in-out infinite; }
 
+  /* Smooth Left to Right scroll animation fix */
   @keyframes scrollLeftToRight {
     0% { transform: translateX(-50%); }
     100% { transform: translateX(0%); }
@@ -423,7 +409,6 @@ const Navbar = () => {
 
 /* =========================================================
    Inner Reusable Components for Hero Floaters
-   (Used to render nicely on both Mobile & Desktop)
    ========================================================= */
 const BadgeAvailable = ({ className }) => (
   <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8 }} className={`glass-card rounded-full px-4 py-2 flex items-center space-x-2 z-30 shadow-sm pointer-events-auto ${className}`}>
@@ -441,15 +426,15 @@ const SocialProofBadge = ({ className }) => (
         <img key={i} src={src} alt="client" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[#FAFAF7] object-cover" />
       ))}
     </div>
-    <p className="text-[10px] sm:text-xs leading-tight text-black/70 font-medium max-w-[120px]">
-      Trusted by <strong className="text-black">200+ clients</strong> globally.
+    <p className="text-[10px] sm:text-xs leading-tight text-gray-700 font-medium max-w-[120px]">
+      Trusted by <strong className="text-gray-900">200+ clients</strong> globally.
     </p>
   </motion.div>
 );
 
 const WhatsAppHeroBtn = ({ className }) => (
   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className={`z-30 pointer-events-auto ${className}`}>
-    <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center space-x-3 bg-[#111] text-white px-5 py-3 sm:px-6 sm:py-4 rounded-full hover:bg-[#25D366] hover:text-white transition-colors duration-300 shadow-xl cursor-none">
+    <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center space-x-3 bg-[#111] text-white px-5 py-3 sm:px-6 sm:py-4 rounded-full hover:bg-[#25D366] hover:text-white transition-colors duration-300 shadow-xl">
       <span className="text-xs sm:text-sm font-medium whitespace-nowrap">WhatsApp Me</span>
       <MessageCircle size={16} className="group-hover:scale-110 transition-transform sm:w-[18px] sm:h-[18px]" />
     </MagneticButton>
@@ -488,10 +473,8 @@ const Hero = () => {
       {/* Background Glow */}
       <motion.div style={reduce ? undefined : { scale: glowScale }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] md:w-[60vw] md:h-[60vw] hero-glow rounded-full blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
 
-      {/* Header Container (Stacks normally on mobile, absolute center on desktop) */}
+      {/* Header Container */}
       <div className="flex flex-col items-center w-full z-10 md:absolute md:top-[16%] lg:top-[18%] pointer-events-none mb-6 md:mb-0">
-        
-        {/* Top Badge */}
         <FadeIn delay={0.1}>
           <div className="flex items-center space-x-2 text-[10px] md:text-xs uppercase tracking-widest font-medium border border-black/10 rounded-full px-4 py-2 mb-4 md:mb-6 bg-white/50 backdrop-blur-sm mx-auto pointer-events-auto">
             <motion.span animate={{ rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: "linear" }}>
@@ -501,11 +484,10 @@ const Hero = () => {
           </div>
         </FadeIn>
 
-        {/* Scalable Text avoiding VW overlaps */}
         <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] leading-[1.1] tracking-tighter font-light text-black text-center whitespace-nowrap">
           Hi I'm Razz Shah
         </h1>
-        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[5rem] leading-tight bg-[#F0F9C1] rounded-full px-5 py-2 md:px-8 md:py-3 tracking-tighter font-serif italic text-black/90 mt-2 md:mt-4 text-center whitespace-nowrap overflow-hidden max-w-full">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[5rem] leading-tight bg-[#F0F9C1] rounded-full px-5 py-2 md:px-8 md:py-3 tracking-tighter font-serif italic text-gray-900 mt-2 md:mt-4 text-center whitespace-nowrap overflow-hidden max-w-full">
           <TypewriterText words={["Tech Enthusiast", "Works With AI", "Web Developer"]} />
         </h1>
       </div>
@@ -520,23 +502,23 @@ const Hero = () => {
 
         {/* Center Portrait */}
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.4, duration: 1.1, ease: EASE_OUT }} style={reduce ? undefined : { y: portraitY, scale: portraitScale }} className="relative z-20 w-[80%] sm:w-[60%] md:w-[45%] max-w-[400px] will-anim pointer-events-auto">
-          <motion.div ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }} className="relative w-full aspect-[4/5] overflow-hidden mask-image-bottom cursor-none rounded-b-3xl">
+          <motion.div ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }} className="relative w-full aspect-[4/5] overflow-hidden mask-image-bottom rounded-b-3xl">
             <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 1.5 }} animate={{ scale: 1.15 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
           </motion.div>
         </motion.div>
 
-        {/* DESKTOP ONLY: Absolute Floaters (Hidden on mobile) */}
+        {/* DESKTOP ONLY: Absolute Floaters */}
         <BadgeAvailable className="hidden md:flex absolute top-[10%] lg:top-[20%] left-0 lg:-left-[10%]" />
         <SocialProofBadge className="hidden md:flex absolute bottom-[5%] lg:bottom-[10%] left-[-5%] lg:-left-[15%]" />
         <WhatsAppHeroBtn className="hidden md:flex absolute bottom-[10%] lg:bottom-[15%] right-0 lg:-right-[10%]" />
         
         <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7 }} className="hidden md:block absolute top-[25%] lg:top-[30%] right-0 lg:-right-[15%] max-w-[180px] lg:max-w-[200px] z-30 text-right pointer-events-auto">
-          <motion.p animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="text-sm text-black/70 leading-relaxed font-medium">
+          <motion.p animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="text-sm text-gray-700 leading-relaxed font-medium">
             passionate about creating intuitive digital experiences that connect users with value.
           </motion.p>
         </motion.div>
 
-        {/* MOBILE ONLY: Bottom Floaters (Stacked nicely under image) */}
+        {/* MOBILE ONLY: Bottom Floaters */}
         <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 md:hidden w-full mt-6 px-4">
            <SocialProofBadge />
            <WhatsAppHeroBtn />
@@ -564,10 +546,11 @@ const LogoTicker = () => {
   return (
     <div className="w-full border-y border-black/5 py-8 md:py-10 overflow-hidden bg-white/50 backdrop-blur-md relative z-10">
       <div className="marquee-track px-4 pointer-events-auto">
+        {/* flex-shrink-0 added to prevent logos from squishing on mobile devices */}
         {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
-          <div key={i} className="flex items-center space-x-3 sm:space-x-4 mx-6 sm:mx-8 md:mx-10 transition-transform hover:scale-110 duration-300 cursor-none">
+          <div key={i} className="flex-shrink-0 flex items-center space-x-3 sm:space-x-4 mx-6 sm:mx-8 md:mx-10 transition-transform hover:scale-110 duration-300">
             <img src={logo.src} alt={logo.name} className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain drop-shadow-md" />
-            <span className="text-lg sm:text-xl md:text-2xl font-bold font-sans tracking-tight text-black/80">
+            <span className="text-lg sm:text-xl md:text-2xl font-bold font-sans tracking-tight text-gray-800">
               {logo.name}
             </span>
           </div>
@@ -615,7 +598,7 @@ const FeaturedGallery = () => {
             </div>
           </div>
           <div className="space-y-4 sm:space-y-6 flex flex-col">
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3, ease: EASE_OUT }} whileHover={{ y: -4 }} className="bg-[#FAFAF7] p-4 sm:p-6 rounded-2xl border border-black/5 flex flex-col justify-center h-auto sm:min-h-[180px] lg:min-h-[200px] cursor-none">
+            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3, ease: EASE_OUT }} whileHover={{ y: -4 }} className="bg-[#FAFAF7] p-4 sm:p-6 rounded-2xl border border-black/5 flex flex-col justify-center h-auto sm:min-h-[180px] lg:min-h-[200px]">
                <GalleryImage src={motive} alt="Motive" speed={-25} delay={0.2} className="w-full aspect-video lg:aspect-[4/3]" />
             </motion.div>
             <GalleryImage src={hand_InHand} alt="Jacket" speed={-60} delay={0.4} className="w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] flex-grow" />
@@ -646,8 +629,8 @@ const Philosophy = () => {
   return (
     <section ref={sectionRef} className="py-24 sm:py-32 px-4 relative bg-[#F9FAED] overflow-hidden min-h-[60vh] md:min-h-[70vh] flex flex-col items-center justify-center">
       <FadeIn className="text-center max-w-4xl relative z-10 px-4">
-        <h2 className="text-2xl md:text-3xl font-serif italic text-black/60 mb-4 md:mb-6">Hallo!</h2>
-        <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light leading-tight tracking-tight cursor-none">
+        <h2 className="text-2xl md:text-3xl font-serif italic text-gray-500 mb-4 md:mb-6">Hallo!</h2>
+        <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light leading-tight tracking-tight">
           focus is on blending clear strategy,<br className="hidden sm:block"/>
           thoughtful design, and user<br className="hidden sm:block"/>
           empathy to <span className="font-serif italic text-outline">craft experiences<br className="hidden sm:block"/>that solve real problems</span>
@@ -656,9 +639,9 @@ const Philosophy = () => {
       <div className="absolute inset-0 pointer-events-none hidden lg:block">
         {tags.map((tag, i) => (
           <motion.div key={i} initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.8, ease: EASE_OUT }} style={reduce ? undefined : { rotate: rot }} className={`absolute ${tag.pos}`}>
-            <motion.div animate={reduce ? undefined : { y: [0, -15, 0] }} transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }} whileHover={{ scale: 1.12 }} className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-black/5 will-anim cursor-none">
+            <motion.div animate={reduce ? undefined : { y: [0, -15, 0] }} transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }} whileHover={{ scale: 1.12 }} className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-black/5 will-anim">
               <div className={`w-6 h-6 rounded-full ${tag.bg} ${tag.color} flex items-center justify-center`}>{tag.icon}</div>
-              <span className="text-sm font-medium">{tag.name}</span>
+              <span className="text-sm font-medium text-gray-800">{tag.name}</span>
             </motion.div>
           </motion.div>
         ))}
@@ -667,7 +650,7 @@ const Philosophy = () => {
         {tags.map((tag, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.5, ease: EASE_OUT }} className="flex items-center space-x-2 bg-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-sm border border-black/5">
             <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full ${tag.bg} ${tag.color} flex items-center justify-center`}>{React.cloneElement(tag.icon, { size: 12 })}</div>
-            <span className="text-xs sm:text-sm font-medium">{tag.name}</span>
+            <span className="text-xs sm:text-sm font-medium text-gray-800">{tag.name}</span>
           </motion.div>
         ))}
       </div>
@@ -689,9 +672,9 @@ const Process = () => {
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="process" className="py-20 md:py-24 px-4 bg-[#FAFAF7] relative cursor-none">
+    <section id="process" className="py-20 md:py-24 px-4 bg-[#FAFAF7] relative">
       <div className="text-center mb-16 md:mb-24">
-        <FadeIn><p className="text-sm font-serif italic text-black/60 mb-2">/ Our Projects Explained</p></FadeIn>
+        <FadeIn><p className="text-sm font-serif italic text-gray-600 mb-2">/ Our Projects Explained</p></FadeIn>
         <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight"><RevealText text="Here's how it works" /></h2>
       </div>
       <div ref={lineRef} className="max-w-[1200px] mx-auto relative">
@@ -701,11 +684,11 @@ const Process = () => {
             <FadeIn key={i} delay={i * 0.15} className={`relative z-10 flex flex-col ${i === 1 ? 'lg:-mt-16' : i === 2 ? 'lg:mt-16' : ''}`}>
               <TiltCard className="h-full" max={6}>
                 <motion.div whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 250, damping: 18 }} className="glass-card bg-white/80 p-8 sm:p-10 rounded-[2rem] h-full border border-white/50 shadow-xl shadow-black/5">
-                  <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.2 + 0.1, ease: EASE_OUT }} className="text-4xl sm:text-5xl md:text-6xl font-light mb-6 sm:mb-8 block text-black/80">
+                  <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.2 + 0.1, ease: EASE_OUT }} className="text-4xl sm:text-5xl md:text-6xl font-light mb-6 sm:mb-8 block text-gray-800">
                     {step.num}
                   </motion.span>
                   <h3 className="text-xl sm:text-2xl font-serif italic mb-3 sm:mb-4">{step.title}</h3>
-                  <p className="text-sm text-black/60 leading-relaxed">{step.desc}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
                 </motion.div>
               </TiltCard>
             </FadeIn>
@@ -726,15 +709,15 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-20 md:py-24 px-4 max-w-[1200px] bg-[#F9FAED] mx-auto border-t border-black/5 cursor-none">
+    <section className="py-20 md:py-24 px-4 max-w-[1200px] bg-[#F9FAED] mx-auto border-t border-black/5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-12 lg:gap-24">
         {reviews.map((review, i) => (
           <FadeIn key={i} delay={i * 0.2} className="relative">
-            <motion.span initial={{ scale: 0, rotate: -30, opacity: 0 }} whileInView={{ scale: 1, rotate: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE_OUT }} className="absolute -top-6 -left-2 sm:-left-4 text-5xl sm:text-6xl font-serif text-black/10">"</motion.span>
-            <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-8 relative z-10"><RevealText text={review.text} stagger={0.015} /></p>
+            <motion.span initial={{ scale: 0, rotate: -30, opacity: 0 }} whileInView={{ scale: 1, rotate: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE_OUT }} className="absolute -top-6 -left-2 sm:-left-4 text-5xl sm:text-6xl font-serif text-gray-300">"</motion.span>
+            <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-8 relative z-10 text-gray-800"><RevealText text={review.text} stagger={0.015} /></p>
             <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.4, ease: EASE_OUT }} className="flex items-center space-x-4">
               <motion.img whileHover={{ scale: 1.1 }} src={review.img} alt={review.name} className="w-12 h-12 rounded-full object-cover" />
-              <div><h4 className="text-sm font-bold">{review.name}</h4><p className="text-xs text-black/60">{review.role}</p></div>
+              <div><h4 className="text-sm font-bold text-gray-900">{review.name}</h4><p className="text-xs text-gray-600">{review.role}</p></div>
             </motion.div>
           </FadeIn>
         ))}
@@ -754,19 +737,19 @@ const WorkCard = ({ project, index }) => {
   const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.08]);
 
   return (
-    <motion.div ref={ref} style={reduce ? undefined : { y }} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1, delay: index * 0.1, ease: EASE_OUT }} className="group cursor-none will-anim">
+    <motion.div ref={ref} style={reduce ? undefined : { y }} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1, delay: index * 0.1, ease: EASE_OUT }} className="group will-anim">
       <TiltCard className="relative overflow-hidden rounded-[1.5rem] mb-4 sm:mb-6 bg-gray-100 aspect-[4/3]" max={5}>
         <motion.div initial={{ clipPath: "inset(100% 0% 0% 0%)" }} whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.05 + index * 0.1 }} className="w-full h-full will-anim">
           <motion.img src={project.img} alt={project.title} style={reduce ? undefined : { scale: imgScale }} whileHover={{ scale: 1.12 }} transition={{ duration: 0.8, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" />
         </motion.div>
       </TiltCard>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-0 px-1">
-        <h3 className="text-lg sm:text-xl font-medium overflow-hidden">
+        <h3 className="text-lg sm:text-xl font-medium overflow-hidden text-gray-900">
           <motion.span initial={{ y: "110%" }} whileInView={{ y: "0%" }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.3 + index * 0.1 }} className="inline-block">{project.title}</motion.span>
         </h3>
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag, j) => (
-            <motion.span key={j} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 + j * 0.1, ease: EASE_OUT }} className="text-[10px] uppercase tracking-wider px-3 py-1 bg-white border border-black/10 rounded-full text-black/60 whitespace-nowrap">{tag}</motion.span>
+            <motion.span key={j} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 + j * 0.1, ease: EASE_OUT }} className="text-[10px] uppercase tracking-wider px-3 py-1 bg-white border border-black/10 rounded-full text-gray-600 whitespace-nowrap">{tag}</motion.span>
           ))}
         </div>
       </div>
@@ -783,10 +766,10 @@ const SelectedWorks = () => {
   ];
 
   return (
-    <section id="work" className="py-20 md:py-24 px-4 cursor-none">
+    <section id="work" className="py-20 md:py-24 px-4">
       <div className="text-center mb-12 sm:mb-16">
-        <FadeIn><p className="text-sm font-serif italic text-black/60 mb-2">/ Best Projects</p></FadeIn>
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight"><RevealText text="Selected Works" /></h2>
+        <FadeIn><p className="text-sm font-serif italic text-gray-600 mb-2">/ Best Projects</p></FadeIn>
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight text-gray-900"><RevealText text="Selected Works" /></h2>
       </div>
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-12 gap-y-12 sm:gap-y-16">
         {projects.map((project, i) => <WorkCard key={i} project={project} index={i} />)}
@@ -812,12 +795,12 @@ const About = () => {
   const imgY = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
   return (
-    <section id="about" className="py-20 md:py-32 px-4 bg-[#F9FAED] max-w-[1400px] mx-auto rounded-[2rem] sm:rounded-[3rem] cursor-none">
+    <section id="about" className="py-20 md:py-32 px-4 bg-[#F9FAED] max-w-[1400px] mx-auto rounded-[2rem] sm:rounded-[3rem]">
       <div className="text-center mb-16 md:mb-24">
-        <FadeIn><p className="text-sm font-serif italic text-black/60 mb-2">/ Who Am I</p></FadeIn>
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight">
+        <FadeIn><p className="text-sm font-serif italic text-gray-600 mb-2">/ Who Am I</p></FadeIn>
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight text-gray-900">
           <RevealText text="Pushing Boundaries " />
-          <span className="font-serif italic text-black/40"><RevealText text="since 2020" delay={0.4} /></span>
+          <span className="font-serif italic text-gray-400"><RevealText text="since 2020" delay={0.4} /></span>
         </h2>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center lg:items-start px-2 sm:px-4">
@@ -828,26 +811,26 @@ const About = () => {
           <div className="mt-6 flex justify-between items-center px-2">
             <div className="flex space-x-3 sm:space-x-4">
               {[Hash, Users, Camera].map((Icon, i) => (
-                <motion.a key={i} href="#" whileHover={{ scale: 1.15, rotate: 6 }} whileTap={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 300, damping: 15 }} className="p-2 border border-black/10 rounded-full hover:bg-black hover:text-white transition-colors block cursor-none pointer-events-auto">
+                <motion.a key={i} href="#" whileHover={{ scale: 1.15, rotate: 6 }} whileTap={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 300, damping: 15 }} className="p-2 border border-black/10 rounded-full hover:bg-black hover:text-white transition-colors block pointer-events-auto">
                   <Icon size={16} className="sm:w-[18px] sm:h-[18px]" />
                 </motion.a>
               ))}
             </div>
-            <div className="text-right text-xs sm:text-sm"><p className="font-bold">Razz Shah</p><p className="text-black/60">Website Developer</p></div>
+            <div className="text-right text-xs sm:text-sm text-gray-900"><p className="font-bold">Razz Shah</p><p className="text-gray-600">Website Developer</p></div>
           </div>
         </FadeIn>
         <FadeIn delay={0.2} className="flex flex-col justify-center h-full">
-          <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-10 sm:mb-16 text-black/80">
+          <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-10 sm:mb-16 text-gray-800">
             <RevealText text="A Website Developer passionate about creating intuitive digital experiences. I've collaborated with startups to design products that blend usability and aesthetics, focusing on solving problems through a design thinking journey process." stagger={0.012} />
           </p>
           <div className="space-y-0">
             {experience.map((exp, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.7, delay: i * 0.1, ease: EASE_OUT }} whileHover={{ x: 6 }} className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-5 sm:py-6 border-b border-black/10 group hover:border-black/30 transition-colors gap-2 sm:gap-0 cursor-none">
+              <motion.div key={i} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.7, delay: i * 0.1, ease: EASE_OUT }} whileHover={{ x: 6 }} className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-5 sm:py-6 border-b border-black/10 group hover:border-black/30 transition-colors gap-2 sm:gap-0">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-6 w-full sm:w-auto">
-                  <h4 className="text-base sm:text-lg font-medium group-hover:text-[#A2C100] transition-colors">{exp.role}</h4>
-                  <span className="text-xs sm:text-sm text-black/50 font-serif italic">{exp.company}</span>
+                  <h4 className="text-base sm:text-lg font-medium group-hover:text-[#A2C100] transition-colors text-gray-900">{exp.role}</h4>
+                  <span className="text-xs sm:text-sm text-gray-500 font-serif italic">{exp.company}</span>
                 </div>
-                <span className="text-xs sm:text-sm font-mono text-black/40">{exp.date}</span>
+                <span className="text-xs sm:text-sm font-mono text-gray-400">{exp.date}</span>
               </motion.div>
             ))}
           </div>
@@ -871,10 +854,10 @@ const SocialMedia = () => {
   ];
 
   return (
-    <section id="socials" className="py-24 md:py-32 px-4 max-w-[1400px] mx-auto cursor-none">
+    <section id="socials" className="py-24 md:py-32 px-4 max-w-[1400px] mx-auto">
       <div className="text-center mb-16 md:mb-20">
-        <FadeIn><p className="text-sm font-serif italic text-black/60 mb-2">/ My Digital Presence</p></FadeIn>
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight"><RevealText text="Connect With Me" /></h2>
+        <FadeIn><p className="text-sm font-serif italic text-gray-600 mb-2">/ My Digital Presence</p></FadeIn>
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight text-gray-900"><RevealText text="Connect With Me" /></h2>
       </div>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-5xl mx-auto">
@@ -882,11 +865,11 @@ const SocialMedia = () => {
           const Icon = s.icon; 
           return (
             <FadeIn key={i} delay={i * 0.15}>
-              <MagneticButton as="a" href={s.url} target="_blank" rel="noopener noreferrer" className={`flex flex-col items-center justify-center p-6 sm:p-8 lg:p-10 rounded-[2rem] border border-black/5 transition-all duration-300 shadow-sm bg-white glass-card group cursor-none pointer-events-auto ${s.hoverClass}`}>
-                <div className="mb-3 sm:mb-4 lg:mb-6 transition-transform duration-300 group-hover:scale-110">
+              <MagneticButton as="a" href={s.url} target="_blank" rel="noopener noreferrer" className={`flex flex-col items-center justify-center p-6 sm:p-8 lg:p-10 rounded-[2rem] border border-black/5 transition-all duration-300 shadow-sm bg-white glass-card group pointer-events-auto ${s.hoverClass}`}>
+                <div className="mb-3 sm:mb-4 lg:mb-6 transition-transform duration-300 group-hover:scale-110 text-gray-800">
                   <Icon size={36} strokeWidth={1.5} />
                 </div>
-                <span className="font-medium text-lg sm:text-xl">{s.name}</span>
+                <span className="font-medium text-lg sm:text-xl text-gray-900">{s.name}</span>
               </MagneticButton>
             </FadeIn>
           )
@@ -902,21 +885,21 @@ const SocialMedia = () => {
 const CTA = () => {
   const reduce = useReducedMotion();
   return (
-    <section id="contact" className="relative py-28 md:py-40 overflow-hidden flex flex-col items-center text-center px-4 cursor-none">
+    <section id="contact" className="relative py-28 md:py-40 overflow-hidden flex flex-col items-center text-center px-4">
       <motion.div animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.7, 1, 0.7] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute inset-0 cta-glow opacity-80 -z-10" />
       <FadeIn>
         <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-light tracking-tighter mb-4 sm:mb-6 text-black"><RevealText text="Let's Make It Happen" /></h2>
-        <p className="text-base sm:text-lg md:text-xl text-black/70 max-w-2xl mx-auto mb-10 sm:mb-12 font-light px-2">
+        <p className="text-base sm:text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-10 sm:mb-12 font-light px-2">
           Always open to new opportunities, collaborations, and creative challenges. Let's work together to bring your ideas to life.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pointer-events-auto w-full max-w-sm mx-auto sm:max-w-none">
-          <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto group inline-flex items-center justify-center space-x-3 bg-[#25D366] text-white px-8 py-4 rounded-full shadow-2xl shadow-[#25D366]/20 hover:bg-[#128C7E] transition-colors duration-300 cursor-none">
+          <MagneticButton as="a" href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto group inline-flex items-center justify-center space-x-3 bg-[#25D366] text-white px-8 py-4 rounded-full shadow-2xl shadow-[#25D366]/20 hover:bg-[#128C7E] transition-colors duration-300">
             <MessageCircle size={20} className="group-hover:scale-110 transition-transform" />
             <span className="text-base font-medium">WhatsApp Me</span>
           </MagneticButton>
 
-          <MagneticButton as="a" href={CONTACT_INFO.email} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto group inline-flex items-center justify-center space-x-3 bg-[#111] text-white px-8 py-4 rounded-full shadow-2xl shadow-black/20 hover:bg-[#A2C100] hover:text-black transition-colors duration-300 cursor-none">
+          <MagneticButton as="a" href={CONTACT_INFO.email} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto group inline-flex items-center justify-center space-x-3 bg-[#111] text-white px-8 py-4 rounded-full shadow-2xl shadow-black/20 hover:bg-[#A2C100] hover:text-black transition-colors duration-300">
             <Mail size={20} className="group-hover:scale-110 transition-transform" />
             <span className="text-base font-medium">Email Me</span>
           </MagneticButton>
@@ -931,14 +914,14 @@ const CTA = () => {
    ========================================================= */
 const Footer = () => {
   return (
-    <footer className="bg-[#FAFAF7] pt-16 pb-8 px-4 md:px-12 cursor-none">
-      <div className="w-full max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-black/10 text-xs md:text-sm text-black/50 gap-4 sm:gap-0">
-        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="text-center sm:text-left pointer-events-auto">
+    <footer className="bg-[#FAFAF7] pt-16 pb-8 px-4 md:px-12">
+      <div className="w-full max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-black/10 text-xs md:text-sm text-gray-500 gap-4 sm:gap-0">
+        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="text-center sm:text-left pointer-events-auto text-gray-600">
           © 2026 Razz Shah. All rights reserved.
         </motion.p>
-        <div className="flex space-x-4 sm:space-x-6 pointer-events-auto">
-          <motion.a whileHover={{ y: -2 }} href="#" className="hover:text-black transition-colors cursor-none">Privacy Policy</motion.a>
-          <motion.a whileHover={{ y: -2 }} href="#" className="hover:text-black transition-colors cursor-none">Terms of Service</motion.a>
+        <div className="flex space-x-4 sm:space-x-6 pointer-events-auto text-gray-600">
+          <motion.a whileHover={{ y: -2 }} href="#" className="hover:text-black transition-colors">Privacy Policy</motion.a>
+          <motion.a whileHover={{ y: -2 }} href="#" className="hover:text-black transition-colors">Terms of Service</motion.a>
         </div>
       </div>
     </footer>
