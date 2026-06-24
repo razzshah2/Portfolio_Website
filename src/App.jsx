@@ -29,22 +29,22 @@ import {
 // =========================================================
 //  IMAGES FIX: High Quality reliable Unsplash placeholders
 // =========================================================
-const motive = "https://images.unsplash.com/photo-1552508744-1696d4464960?auto=format&fit=crop&q=80&w=1000";
-const rcb = "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=1000";
+const motive = "https://i.pinimg.com/1200x/7c/1d/e9/7c1de9215642dce0dc257d6bc55f95f4.jpg";
+const rcb = "https://i.pinimg.com/736x/7f/63/95/7f6395d1a6cfa5d81c33325721e8f474.jpg";
 const iphone_selfie = "/iphone-Mirror-selfie.jpg";
 const Insta_Profile_Pic = "/Insta-profile-pic.jpg";
 const hand_InHand = "/Hand-inhand.jpg";
 
 const IMG_PORTRAIT = "/mine.png";
 const IMG_PORTRAIT_2 = "/cafe.jpeg";
-const IMG_UI_1 = "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&q=80&w=1000";
-const IMG_UI_2 = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000";
+const IMG_UI_1 = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000";
+const IMG_UI_2 = "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&q=80&w=1000";
 const IMG_UI_3 = "https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&q=80&w=1000";
 const IMG_UI_4 = "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=1000";
 
-const IMG_AVATAR_1 = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100";
-const IMG_AVATAR_2 = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100";
-const IMG_AVATAR_3 = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100";
+const IMG_AVATAR_1 = "https://i.pinimg.com/1200x/f5/69/4a/f5694a5a467e2d0588ad647ef4f96071.jpg";
+const IMG_AVATAR_2 = "https://i.pinimg.com/1200x/1b/a4/a4/1ba4a4d1b311c58a2543636897b9db1f.jpg";
+const IMG_AVATAR_3 = "https://i.pinimg.com/1200x/11/d4/6e/11d46e34b4bcc259d4da29eb9f5aae52.jpg";
 
 // =========================================================
 //  SOCIAL LINKS
@@ -496,7 +496,7 @@ const Hero = () => {
 
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.4, duration: 1.1, ease: EASE_OUT }} style={reduce ? undefined : { y: portraitY, scale: portraitScale }} className="relative z-20 w-[80%] sm:w-[60%] md:w-[45%] max-w-[400px] pointer-events-auto">
           <motion.div ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }} className="relative w-full aspect-[4/5] overflow-hidden mask-image-bottom rounded-b-3xl">
-            <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 1.5 }} animate={{ scale: 1.15 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
+            <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 5 }} animate={{ scale: 1.2 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
           </motion.div>
         </motion.div>
 
