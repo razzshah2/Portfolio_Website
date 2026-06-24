@@ -27,11 +27,10 @@ import {
 } from 'lucide-react';
 
 // =========================================================
-//  IMAGES FIX: Replaced hotlink-blocked URLs with reliable Unsplash sources
-//  (If you want the exact original images, download them and put them in your /public folder)
+//  IMAGES FIX: High Quality reliable Unsplash placeholders
 // =========================================================
-const motive = "https://images.unsplash.com/photo-1552508744-1696d4464960?auto=format&fit=crop&q=80&w=1000"; // Replaced Pinterest link
-const rcb = "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=1000"; // Replaced telanganatoday link
+const motive = "https://images.unsplash.com/photo-1552508744-1696d4464960?auto=format&fit=crop&q=80&w=1000";
+const rcb = "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=1000";
 const iphone_selfie = "/iphone-Mirror-selfie.jpg";
 const Insta_Profile_Pic = "/Insta-profile-pic.jpg";
 const hand_InHand = "/Hand-inhand.jpg";
@@ -44,7 +43,7 @@ const IMG_UI_3 = "https://images.unsplash.com/photo-1542744094-3a31f272c490?auto
 const IMG_UI_4 = "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=1000";
 
 const IMG_AVATAR_1 = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100";
-const IMG_AVATAR_2 = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"; // Replaced Pinterest link
+const IMG_AVATAR_2 = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100";
 const IMG_AVATAR_3 = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100";
 
 // =========================================================
@@ -125,15 +124,12 @@ const themeStyles = `
     -webkit-text-stroke: 1px rgba(17, 17, 17, 0.2);
   }
 
-  .will-anim { will-change: transform, opacity, filter, clip-path; transform: translateZ(0); }
-
   @keyframes glow-pulse {
     0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
     50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.15); }
   }
   .animate-glow-pulse { animation: glow-pulse 6s ease-in-out infinite; }
 
-  /* Smooth Left to Right scroll animation fix */
   @keyframes scrollLeftToRight {
     0% { transform: translateX(-50%); }
     100% { transform: translateX(0%); }
@@ -263,13 +259,14 @@ const CustomCursor = () => {
    ========================================================= */
 const EASE_OUT = [0.16, 1, 0.3, 1];
 
+// Fixed FadeIn - removed negative margins which break mobile triggers
 const FadeIn = ({ children, delay = 0, y = 30, className = "" }) => {
   const reduce = useReducedMotion();
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true }} 
       transition={{ duration: 0.9, delay, ease: EASE_OUT }}
       className={className}
     >
@@ -322,25 +319,26 @@ const TiltCard = ({ children, className = "", max = 8 }) => {
   const onLeave = () => { rx.set(0); ry.set(0); };
 
   return (
-    <motion.div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }} className={`will-anim ${className}`}>
+    <motion.div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }} className={`${className}`}>
       {children}
     </motion.div>
   );
 };
 
-const RevealText = ({ text, className = "", delay = 0, stagger = 0.06 }) => {
+// Fixed RevealText - Made purely opacity/y based. Highly stable for mobile.
+const RevealText = ({ text, className = "", delay = 0, stagger = 0.04 }) => {
   const reduce = useReducedMotion();
   const words = text.split(" ");
   return (
     <span className={className} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom mr-[0.25em]">
+        <span key={i} className="inline-block align-bottom mr-[0.25em]">
           <motion.span
-            className="inline-block will-anim"
-            initial={reduce ? false : { y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.9, ease: EASE_OUT, delay: delay + i * stagger }}
+            className="inline-block"
+            initial={reduce ? false : { opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: EASE_OUT, delay: delay + i * stagger }}
           >
             {w}
           </motion.span>
@@ -470,10 +468,8 @@ const Hero = () => {
 
   return (
     <section ref={ref} className="relative w-full pt-28 pb-12 md:pt-36 md:pb-24 px-4 overflow-hidden flex flex-col items-center min-h-[95svh] justify-start md:justify-center">
-      {/* Background Glow */}
       <motion.div style={reduce ? undefined : { scale: glowScale }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] md:w-[60vw] md:h-[60vw] hero-glow rounded-full blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
 
-      {/* Header Container */}
       <div className="flex flex-col items-center w-full z-10 md:absolute md:top-[16%] lg:top-[18%] pointer-events-none mb-6 md:mb-0">
         <FadeIn delay={0.1}>
           <div className="flex items-center space-x-2 text-[10px] md:text-xs uppercase tracking-widest font-medium border border-black/10 rounded-full px-4 py-2 mb-4 md:mb-6 bg-white/50 backdrop-blur-sm mx-auto pointer-events-auto">
@@ -492,22 +488,18 @@ const Hero = () => {
         </h1>
       </div>
 
-      {/* Main Image & Elements Wrapper */}
       <div className="relative w-full max-w-[1000px] mx-auto mt-4 md:mt-[22vh] lg:mt-[26vh] z-20 flex flex-col md:flex-row justify-center items-center pointer-events-none">
         
-        {/* MOBILE ONLY: Top Floater */}
         <div className="flex w-full justify-center md:hidden mb-4">
            <BadgeAvailable />
         </div>
 
-        {/* Center Portrait */}
-        <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.4, duration: 1.1, ease: EASE_OUT }} style={reduce ? undefined : { y: portraitY, scale: portraitScale }} className="relative z-20 w-[80%] sm:w-[60%] md:w-[45%] max-w-[400px] will-anim pointer-events-auto">
+        <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.4, duration: 1.1, ease: EASE_OUT }} style={reduce ? undefined : { y: portraitY, scale: portraitScale }} className="relative z-20 w-[80%] sm:w-[60%] md:w-[45%] max-w-[400px] pointer-events-auto">
           <motion.div ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave} style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }} className="relative w-full aspect-[4/5] overflow-hidden mask-image-bottom rounded-b-3xl">
-            <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 1.5 }} animate={{ scale: 1.15 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
+            <motion.img src={IMG_PORTRAIT} alt="Razz Shah" initial={{ scale: 1.5 }} animate={{ scale: 1.15 }} transition={{ duration: 1.4, ease: EASE_OUT }} className="w-full h-full object-cover object-top" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
           </motion.div>
         </motion.div>
 
-        {/* DESKTOP ONLY: Absolute Floaters */}
         <BadgeAvailable className="hidden md:flex absolute top-[10%] lg:top-[20%] left-0 lg:-left-[10%]" />
         <SocialProofBadge className="hidden md:flex absolute bottom-[5%] lg:bottom-[10%] left-[-5%] lg:-left-[15%]" />
         <WhatsAppHeroBtn className="hidden md:flex absolute bottom-[10%] lg:bottom-[15%] right-0 lg:-right-[10%]" />
@@ -518,12 +510,10 @@ const Hero = () => {
           </motion.p>
         </motion.div>
 
-        {/* MOBILE ONLY: Bottom Floaters */}
         <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 md:hidden w-full mt-6 px-4">
            <SocialProofBadge />
            <WhatsAppHeroBtn />
         </div>
-
       </div>
     </section>
   );
@@ -546,7 +536,6 @@ const LogoTicker = () => {
   return (
     <div className="w-full border-y border-black/5 py-8 md:py-10 overflow-hidden bg-white/50 backdrop-blur-md relative z-10">
       <div className="marquee-track px-4 pointer-events-auto">
-        {/* flex-shrink-0 added to prevent logos from squishing on mobile devices */}
         {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
           <div key={i} className="flex-shrink-0 flex items-center space-x-3 sm:space-x-4 mx-6 sm:mx-8 md:mx-10 transition-transform hover:scale-110 duration-300">
             <img src={logo.src} alt={logo.name} className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain drop-shadow-md" />
@@ -573,13 +562,13 @@ const GalleryImage = ({ src, alt, speed = -40, className = "", delay = 0 }) => {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, clipPath: "inset(15% 15% 15% 15% round 24px)" }}
-      whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-      viewport={{ once: true, margin: "-80px" }}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
       transition={{ duration: 1.1, delay, ease: EASE_OUT }}
-      className={`overflow-hidden rounded-2xl shadow-sm will-anim ${className}`}
+      className={`overflow-hidden rounded-2xl shadow-sm ${className}`}
     >
-      <motion.img src={src} alt={alt} style={reduce ? undefined : { y, scale }} className="w-full h-full object-cover object-center will-anim" />
+      <motion.img src={src} alt={alt} style={reduce ? undefined : { y, scale }} className="w-full h-full object-cover object-center" />
     </motion.div>
   );
 };
@@ -587,7 +576,7 @@ const GalleryImage = ({ src, alt, speed = -40, className = "", delay = 0 }) => {
 const FeaturedGallery = () => {
   return (
     <section className="py-16 md:py-24 px-4 w-full max-w-[1400px] mx-auto">
-      <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 1, ease: EASE_OUT }} className="relative w-full rounded-[2rem] overflow-hidden glass-card p-4 sm:p-6 md:p-8 shadow-2xl shadow-[#A2C100]/10 border border-white">
+      <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: EASE_OUT }} className="relative w-full rounded-[2rem] overflow-hidden glass-card p-4 sm:p-6 md:p-8 shadow-2xl shadow-[#A2C100]/10 border border-white">
         <motion.div animate={{ opacity: [0.3, 0.55, 0.3] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute inset-0 bg-gradient-to-br from-[#D8FF00]/20 to-transparent mix-blend-multiply" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 relative z-10">
           <div className="lg:col-span-2 space-y-4 sm:space-y-6">
@@ -639,7 +628,7 @@ const Philosophy = () => {
       <div className="absolute inset-0 pointer-events-none hidden lg:block">
         {tags.map((tag, i) => (
           <motion.div key={i} initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.8, ease: EASE_OUT }} style={reduce ? undefined : { rotate: rot }} className={`absolute ${tag.pos}`}>
-            <motion.div animate={reduce ? undefined : { y: [0, -15, 0] }} transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }} whileHover={{ scale: 1.12 }} className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-black/5 will-anim">
+            <motion.div animate={reduce ? undefined : { y: [0, -15, 0] }} transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }} whileHover={{ scale: 1.12 }} className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-black/5">
               <div className={`w-6 h-6 rounded-full ${tag.bg} ${tag.color} flex items-center justify-center`}>{tag.icon}</div>
               <span className="text-sm font-medium text-gray-800">{tag.name}</span>
             </motion.div>
@@ -714,8 +703,13 @@ const Testimonials = () => {
         {reviews.map((review, i) => (
           <FadeIn key={i} delay={i * 0.2} className="relative">
             <motion.span initial={{ scale: 0, rotate: -30, opacity: 0 }} whileInView={{ scale: 1, rotate: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE_OUT }} className="absolute -top-6 -left-2 sm:-left-4 text-5xl sm:text-6xl font-serif text-gray-300">"</motion.span>
-            <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-8 relative z-10 text-gray-800"><RevealText text={review.text} stagger={0.015} /></p>
-            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.4, ease: EASE_OUT }} className="flex items-center space-x-4">
+            
+            {/* FIX: Removed word-by-word RevealText stagger on long paragraphs which causes mobile drops. Changed to simple block fade-in. */}
+            <motion.p initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE_OUT }} className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-8 relative z-10 text-gray-800">
+              {review.text}
+            </motion.p>
+            
+            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT }} className="flex items-center space-x-4">
               <motion.img whileHover={{ scale: 1.1 }} src={review.img} alt={review.name} className="w-12 h-12 rounded-full object-cover" />
               <div><h4 className="text-sm font-bold text-gray-900">{review.name}</h4><p className="text-xs text-gray-600">{review.role}</p></div>
             </motion.div>
@@ -737,19 +731,22 @@ const WorkCard = ({ project, index }) => {
   const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.08]);
 
   return (
-    <motion.div ref={ref} style={reduce ? undefined : { y }} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1, delay: index * 0.1, ease: EASE_OUT }} className="group will-anim">
+    <motion.div ref={ref} style={reduce ? undefined : { y }} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: index * 0.1, ease: EASE_OUT }} className="group">
       <TiltCard className="relative overflow-hidden rounded-[1.5rem] mb-4 sm:mb-6 bg-gray-100 aspect-[4/3]" max={5}>
-        <motion.div initial={{ clipPath: "inset(100% 0% 0% 0%)" }} whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.05 + index * 0.1 }} className="w-full h-full will-anim">
-          <motion.img src={project.img} alt={project.title} style={reduce ? undefined : { scale: imgScale }} whileHover={{ scale: 1.12 }} transition={{ duration: 0.8, ease: EASE_OUT }} className="w-full h-full object-cover object-top will-anim" />
+        {/* FIX: Changed clipPath to standard opacity/scale animation to prevent disappearing boxes */}
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.05 + index * 0.1 }} className="w-full h-full">
+          <motion.img src={project.img} alt={project.title} style={reduce ? undefined : { scale: imgScale }} whileHover={{ scale: 1.12 }} transition={{ duration: 0.8, ease: EASE_OUT }} className="w-full h-full object-cover object-top" />
         </motion.div>
       </TiltCard>
+      
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-0 px-1">
-        <h3 className="text-lg sm:text-xl font-medium overflow-hidden text-gray-900">
-          <motion.span initial={{ y: "110%" }} whileInView={{ y: "0%" }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.3 + index * 0.1 }} className="inline-block">{project.title}</motion.span>
+        <h3 className="text-lg sm:text-xl font-medium text-gray-900">
+          {/* FIX: Changed y: "110%" inside overflow-hidden parent to a standard stable translation block */}
+          <motion.span initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.2 + index * 0.1 }} className="inline-block">{project.title}</motion.span>
         </h3>
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag, j) => (
-            <motion.span key={j} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 + j * 0.1, ease: EASE_OUT }} className="text-[10px] uppercase tracking-wider px-3 py-1 bg-white border border-black/10 rounded-full text-gray-600 whitespace-nowrap">{tag}</motion.span>
+            <motion.span key={j} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 + j * 0.1, ease: EASE_OUT }} className="text-[10px] uppercase tracking-wider px-3 py-1 bg-white border border-black/10 rounded-full text-gray-600 whitespace-nowrap">{tag}</motion.span>
           ))}
         </div>
       </div>
@@ -806,7 +803,7 @@ const About = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center lg:items-start px-2 sm:px-4">
         <FadeIn className="relative w-full max-w-lg mx-auto lg:max-w-none">
           <div ref={imgRef} className="rounded-[2rem] overflow-hidden bg-black w-full aspect-square lg:aspect-[4/3] relative shadow-lg">
-            <motion.img src={IMG_PORTRAIT_2} alt="Profile" style={reduce ? undefined : { scale: imgScale, y: imgY }} className="w-full h-full object-cover object-center opacity-100 will-anim" />
+            <motion.img src={IMG_PORTRAIT_2} alt="Profile" style={reduce ? undefined : { scale: imgScale, y: imgY }} className="w-full h-full object-cover object-center opacity-100" />
           </div>
           <div className="mt-6 flex justify-between items-center px-2">
             <div className="flex space-x-3 sm:space-x-4">
@@ -819,13 +816,15 @@ const About = () => {
             <div className="text-right text-xs sm:text-sm text-gray-900"><p className="font-bold">Razz Shah</p><p className="text-gray-600">Website Developer</p></div>
           </div>
         </FadeIn>
+        
+        {/* FIX: Replaced paragraph RevealText with block FadeIn. Word-staggering creates DOM overload on mobile. */}
         <FadeIn delay={0.2} className="flex flex-col justify-center h-full">
           <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed mb-10 sm:mb-16 text-gray-800">
-            <RevealText text="A Website Developer passionate about creating intuitive digital experiences. I've collaborated with startups to design products that blend usability and aesthetics, focusing on solving problems through a design thinking journey process." stagger={0.012} />
+            A Website Developer passionate about creating intuitive digital experiences. I've collaborated with startups to design products that blend usability and aesthetics, focusing on solving problems through a design thinking journey process.
           </p>
           <div className="space-y-0">
             {experience.map((exp, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.7, delay: i * 0.1, ease: EASE_OUT }} whileHover={{ x: 6 }} className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-5 sm:py-6 border-b border-black/10 group hover:border-black/30 transition-colors gap-2 sm:gap-0">
+              <motion.div key={i} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.1, ease: EASE_OUT }} whileHover={{ x: 6 }} className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-5 sm:py-6 border-b border-black/10 group hover:border-black/30 transition-colors gap-2 sm:gap-0">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-6 w-full sm:w-auto">
                   <h4 className="text-base sm:text-lg font-medium group-hover:text-[#A2C100] transition-colors text-gray-900">{exp.role}</h4>
                   <span className="text-xs sm:text-sm text-gray-500 font-serif italic">{exp.company}</span>
@@ -916,9 +915,10 @@ const Footer = () => {
   return (
     <footer className="bg-[#FAFAF7] pt-16 pb-8 px-4 md:px-12">
       <div className="w-full max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-black/10 text-xs md:text-sm text-gray-500 gap-4 sm:gap-0">
-        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="text-center sm:text-left pointer-events-auto text-gray-600">
+        {/* FIX: Removed opacity: 0 on footer to prevent it from getting stuck completely hidden on mobile */}
+        <p className="text-center sm:text-left pointer-events-auto text-gray-600">
           © 2026 Razz Shah. All rights reserved.
-        </motion.p>
+        </p>
         <div className="flex space-x-4 sm:space-x-6 pointer-events-auto text-gray-600">
           <motion.a whileHover={{ y: -2 }} href="#" className="hover:text-black transition-colors">Privacy Policy</motion.a>
           <motion.a whileHover={{ y: -2 }} href="#" className="hover:text-black transition-colors">Terms of Service</motion.a>
