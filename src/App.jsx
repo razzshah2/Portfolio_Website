@@ -813,7 +813,7 @@ const About = () => {
                 </motion.a>
               ))}
             </div>
-            <div className="text-right text-xs sm:text-sm text-gray-900"><p className="font-bold">Razz Shah</p><p className="text-gray-600">Website Developer</p></div>
+            <div className="text-right text-xs sm:text-sm text-gray-900"><p className="font-bold">Razz Shah</p><p className="text-gray-600 bg-[#D8FF00] rounded-[0.5rem] ">Website Developer</p></div>
           </div>
         </FadeIn>
         
